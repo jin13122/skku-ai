@@ -46,7 +46,6 @@
 
     html {
       scroll-behavior: smooth;
-      overflow-x: hidden;
     }
 
     body {
@@ -56,13 +55,14 @@
       line-height: 1.55;
       word-break: keep-all;
       -webkit-font-smoothing: antialiased;
+      padding-top: 102px;
       padding-bottom: 84px;
       overflow-x: hidden;
       font-variant-numeric: tabular-nums;
     }
 
     section {
-      scroll-margin-top: 72px;
+      scroll-margin-top: 108px;
       padding: 64px 0;
     }
 
@@ -114,9 +114,15 @@
       z-index: 2;
     }
     .core5-card.highlight.interactive-box:hover,
-    .vs-card.ondevice.interactive-box:hover,
-    .env-card.featured.interactive-box:hover {
-      box-shadow: 0 16px 34px rgba(0, 64, 128, 0.28);
+    /* Top Fixed Header Wrapper */
+    .top-fixed-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      width: 100%;
+      box-shadow: 0 4px 16px rgba(0, 64, 128, 0.08);
     }
 
     /* Top Bar */
@@ -145,9 +151,6 @@
 
     /* Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -1801,25 +1804,26 @@
 </head>
 <body>
 
-  <!-- 상단 미니 배너 -->
-  <div class="top-bar">
-    <span class="top-badge">100% 국비지원</span>
-    <span>SKKU AIEX CAMPUS · 성균관대학교 판교캠퍼스 오프라인 교육 · 교육비 17,424,000원 → 0원</span>
-  </div>
-
-  <!-- 네비게이션 헤더 -->
-  <header>
-    <div class="container nav-wrapper">
-      <a href="#" class="brand-logo">
-        <span class="brand-skku">SKKU AIEX CAMPUS</span>
-      </a>
-
-      <a href="https://naver.me/FoXLYmis" target="_blank" rel="noopener noreferrer" class="nav-cta-btn">
-        <span>과정지원신청</span>
-        <span>→</span>
-      </a>
+  <!-- 상단 고정 영역 (미니 배너 + 네비게이션 헤더) -->
+  <div class="top-fixed-wrap">
+    <div class="top-bar">
+      <span class="top-badge">100% 국비지원</span>
+      <span>SKKU AIEX CAMPUS · 성균관대학교 판교캠퍼스 오프라인 교육 · 교육비 17,424,000원 → 0원</span>
     </div>
-  </header>
+
+    <header>
+      <div class="container nav-wrapper">
+        <a href="#" class="brand-logo">
+          <span class="brand-skku">SKKU AIEX CAMPUS</span>
+        </a>
+
+        <a href="https://naver.me/FoXLYmis" target="_blank" rel="noopener noreferrer" class="nav-cta-btn">
+          <span>과정지원신청</span>
+          <span>→</span>
+        </a>
+      </div>
+    </header>
+  </div>
 
   <!-- 히어로 섹션 -->
   <section class="hero">
