@@ -55,19 +55,23 @@
       line-height: 1.55;
       word-break: keep-all;
       -webkit-font-smoothing: antialiased;
-      padding-top: 102px;
+      padding-top: 0;
       padding-bottom: 84px;
       overflow-x: hidden;
       font-variant-numeric: tabular-nums;
     }
 
     section {
-      scroll-margin-top: 108px;
+      scroll-margin-top: 24px;
       padding: 64px 0;
     }
 
     @media (min-width: 768px) {
+      body {
+        padding-top: 102px;
+      }
       section {
+        scroll-margin-top: 108px;
         padding: 88px 0;
       }
     }
@@ -114,15 +118,21 @@
       z-index: 2;
     }
     .core5-card.highlight.interactive-box:hover,
-    /* Top Fixed Header Wrapper */
+    /* Top Fixed Header Wrapper (모바일은 일반 스크롤, PC 768px 이상 최상단 고정) */
     .top-fixed-wrap {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      position: relative;
       z-index: 1000;
       width: 100%;
       box-shadow: 0 4px 16px rgba(0, 64, 128, 0.08);
+    }
+
+    @media (min-width: 768px) {
+      .top-fixed-wrap {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+      }
     }
 
     /* Top Bar */
